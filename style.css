@@ -530,18 +530,24 @@ body.mode-kerja #tanya,body.mode-kerja #chat{display:none!important}
 @media(max-width:860px){.hero .gunungan small{font-size:.92rem;letter-spacing:.05em;margin-top:.15rem;font-weight:700;font-family:'Cormorant Garamond',serif}}
 @media(max-width:380px){.hero .gunungan small{font-size:.8rem}}
 
-/* ===== Back office di HP: rapi, tidak melebar, ukuran presisi ===== */
+/* ===== Back office di HP: menu geser rapi, tabel jadi kartu, pas layar ===== */
 @media(max-width:860px){
  .panel{grid-template-columns:minmax(0,1fr);gap:14px}
  .panel>section{min-width:0}
- .sisi{display:flex;gap:6px;overflow-x:auto;padding:8px;border-radius:999px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .sisi{position:relative;display:flex;align-items:center;gap:6px;width:100%;min-width:0;overflow-x:auto;padding:8px 14px;border-radius:999px;scroll-snap-type:x proximity;scroll-padding-inline:14px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
  .sisi::-webkit-scrollbar{display:none}
  .sisi b{display:none}
- .sisi a{flex:none;white-space:nowrap;padding:9px 16px;scroll-snap-align:start;font-size:.95rem}
+ .sisi a{flex:none;white-space:nowrap;padding:9px 16px;scroll-snap-align:center;font-size:.95rem;line-height:1.2}
+ /* bayangan pudar di ujung yang masih bisa digeser */
+ .sisi::before,.sisi::after{content:"";position:sticky;flex:none;width:40px;align-self:stretch;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}
+ .sisi::before{left:-14px;margin:0 -40px 0 -14px;background:linear-gradient(90deg,var(--malam) 35%,transparent)}
+ .sisi::after{right:-14px;margin:0 -14px 0 -40px;background:linear-gradient(270deg,var(--malam) 35%,transparent)}
+ .sisi[data-awal="false"]::before{opacity:1}
+ .sisi[data-akhir="false"]::after{opacity:1}
 }
 @media(max-width:700px){
  .panel>section>h2{font-size:1.7rem;margin:.1em 0 .5em}
- .panel .baris{gap:10px;margin:12px 0}
+ .panel .baris{gap:10px;margin:12px 0;align-items:center}
  .panel .baris>input,.panel .baris>select{flex:1 1 100%;width:100%;min-width:0}
  .panel .baris>a{flex:1 1 calc(50% - 5px);text-align:center;text-decoration:none;font-weight:700;padding:.6rem .9rem;border:2px solid var(--bata);border-radius:99px;color:var(--bata);background:#fff}
  .panel .baris>button{flex:1 1 calc(50% - 5px)}
@@ -552,9 +558,9 @@ body.mode-kerja #tanya,body.mode-kerja #chat{display:none!important}
  .panel .baris.tengah{display:grid;grid-template-columns:1fr 1fr;gap:10px}
  .panel .baris.tengah .merah{grid-column:1/-1}
  .panel .baris.tengah button{padding:.65rem .5rem;font-size:.95rem}
- .panel>section>button,.panel>section>.baris+button{width:100%}
+ .panel>section>button{width:100%}
  .panel .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .panel .grid .kartu{padding:14px 12px}
+ .panel .grid .kartu{padding:14px 16px;min-width:0;overflow-wrap:anywhere}
  .panel .grid .kartu h2{font-size:1.8rem;margin:0 0 .2rem}
 
  /* tabel koleksi menjadi kartu per naskah */
