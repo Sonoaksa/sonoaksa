@@ -2,7 +2,7 @@
   "name": "sonoaksa",
   "version": "1.0.0",
   "private": true,
-  "description": "Prototipe Sonoaksa: baca naskah aksara Jawa dengan bantuan AI",
+  "description": "Prototipe SonoAksa: baca naskah aksara Jawa dengan bantuan AI",
   "scripts": { "start": "node server.js" },
   "engines": { "node": ">=18" }
 }
