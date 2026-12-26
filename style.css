@@ -582,3 +582,19 @@ body.mode-kerja #tanya,body.mode-kerja #chat{display:none!important}
  #nav>a,#nav>a.tombol{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.15;margin:0;padding:.3rem 2px;font-size:clamp(.8rem,3.7vw,.95rem)}
  #nav .bahasa{justify-self:center;align-self:center;min-height:0;margin:0}
 }
+
+/* angka beranda: garis tepi penuh, sekat di tiap angka, berjalan ke samping di ponsel */
+.angka{display:flex;overflow:hidden;background:var(--pasir);border:3px solid var(--emas);margin:1.5rem 0}
+.angka-set{flex:1 0 100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.angka-set+.angka-set{display:none}
+.angka-set>div{padding:14px 4px;text-align:center;border-right:2px solid var(--emas)}
+.angka-set>div:last-child{border-right:0}
+.angka b{display:block;font:700 2.2rem/1 'Cormorant Garamond',serif;color:var(--bata)}
+@media(max-width:600px){
+ .angka-set{animation:angka-jalan 9s linear infinite;font-size:.9rem}
+ .angka-set+.angka-set{display:grid}
+ .angka-set>div:last-child{border-right:2px solid var(--emas)}
+ .angka:active .angka-set{animation-play-state:paused}
+}
+@keyframes angka-jalan{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.angka-set+.angka-set{display:none}.angka-set>div:last-child{border-right:0}}
