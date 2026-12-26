@@ -573,3 +573,12 @@ body.mode-kerja #tanya,body.mode-kerja #chat{display:none!important}
  .geser td.td-aksi a{flex:1 1 auto;text-align:center;padding:8px 12px;border:2px solid var(--bata);border-radius:99px;text-decoration:none;font-weight:700;font-size:.9rem;white-space:nowrap}
  .geser td.td-aksi button{flex:1 1 100%;padding:8px 12px;font-size:.9rem}
 }
+
+/* menu atas di ponsel: tepat 3 menu per layar, berhenti pas saat digeser */
+@media(max-width:600px){
+ #nav{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 12px)/3);gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;position:relative}
+ #nav::-webkit-scrollbar{display:none}
+ #nav>*{scroll-snap-align:start;min-width:0;min-height:40px;justify-self:stretch}
+ #nav>a,#nav>a.tombol{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.15;margin:0;padding:.3rem 2px;font-size:clamp(.8rem,3.7vw,.95rem)}
+ #nav .bahasa{justify-self:center;align-self:center;min-height:0;margin:0}
+}
