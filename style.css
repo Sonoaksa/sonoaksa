@@ -306,7 +306,7 @@ h2{font-size:clamp(1.6rem,3.4vw,2.2rem)}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.hero .wayang{height:340px}}
 @media(max-width:860px){.hero::before{width:64px;height:64px;opacity:.85}.hero h1{padding-right:44px}}
 
-/* panggung: wayang berhadapan, kartu Sonoaksa di tengah */
+/* panggung: wayang berhadapan, kartu SonoAksa di tengah */
 .hero{grid-template-columns:minmax(0,1fr) auto;gap:24px;background:linear-gradient(90deg,rgba(8,46,54,.93) 0%,rgba(8,46,54,.82) 34%,rgba(8,46,54,0) 62%),url(kawung.svg) 0 0/56px,url(hero.svg) center/cover,#1d5f6b}
 .panggung{display:flex;align-items:flex-end;justify-content:center;gap:12px}
 .panggung .w{height:300px;width:auto;flex:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
@@ -526,7 +526,7 @@ body.mode-kerja #tanya,body.mode-kerja #chat{display:none!important}
 .mb-teks::before,.mb-teks::after{max-width:340px;background:url(sulur.svg) left center/calc(100% - 78px) auto no-repeat,url(bunga.svg) right 0 center/76px 76px no-repeat}
 @media(max-width:860px){.mb-teks::before,.mb-teks::after{height:84px;max-width:340px}}
 
-/* ---- HP: tulisan Sonoaksa di bawah aksara Jawa sedikit lebih besar ---- */
+/* ---- HP: tulisan SonoAksa di bawah aksara Jawa sedikit lebih besar ---- */
 @media(max-width:860px){.hero .gunungan small{font-size:.92rem;letter-spacing:.05em;margin-top:.15rem;font-weight:700;font-family:'Cormorant Garamond',serif}}
 @media(max-width:380px){.hero .gunungan small{font-size:.8rem}}
 
