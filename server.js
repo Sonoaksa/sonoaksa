@@ -1,4 +1,4 @@
-// Sonoaksa: server kecil untuk menyajikan situs dan memindai foto aksara Jawa dengan AI (Claude).
+// SonoAksa: server kecil untuk menyajikan situs dan memindai foto aksara Jawa dengan AI (Claude).
 // Jalankan:  ANTHROPIC_API_KEY=kunci_kamu node server.js   lalu buka http://localhost:3000
 // Windows PowerShell:  $env:ANTHROPIC_API_KEY="kunci_kamu"; node server.js
 // Saat online: isi juga KODE_AKSES (kode rahasia untuk admin) dan, jika perlu, BATAS_PER_JAM.
@@ -57,7 +57,7 @@ async function pindai(dataUrl){
 // ---------- asisten Aksa (tanya jawab dengan AI) ----------
 const pakaiTanya = new Map(), BATAS_TANYA = +process.env.BATAS_TANYA_PER_JAM || 60;
 function kenaTanya(ip){const n=Date.now(),a=(pakaiTanya.get(ip)||[]).filter(x=>n-x<36e5);a.push(n);pakaiTanya.set(ip,a);return a.length>BATAS_TANYA}
-const SISTEM_TANYA = `Kamu adalah Aksa, asisten di situs Sonoaksa: katalog naskah Jawa dan tempat belajar aksara Jawa (prototipe yang terkait Museum Sonobudoyo, bukan situs resminya).
+const SISTEM_TANYA = `Kamu adalah Aksa, asisten di situs SonoAksa: katalog naskah Jawa dan tempat belajar aksara Jawa (prototipe yang terkait Museum Sonobudoyo, bukan situs resminya).
 Kamu menjawab pertanyaan tentang naskah Jawa (serat, babad, primbon, dan sejenisnya), aksara Jawa (hanacaraka, sandangan, pasangan, murda, swara), filologi, budaya Jawa yang berkaitan, dan cara memakai situs ini. Menu situs: Beranda, Profil Museum, Katalog OPAC, Belajar aksara, Pengumuman, Kunjungan. Back office hanya untuk admin dan Ruang filolog hanya untuk filolog, keduanya perlu login.
 Aturan: jawab ringkas (sekitar 120 kata atau kurang), ramah, jelas, dalam bahasa yang dipakai penanya (bila tidak jelas pakai bahasa antarmuka). Jangan mengarang fakta; bila tidak yakin, katakan tidak yakin. Untuk isi koleksi, hanya rujuk daftar katalog yang diberikan. Hasil bacaan AI pada naskah hanyalah draf sampai diverifikasi filolog. Di luar cakupan di atas, tolak dengan singkat dan arahkan kembali ke topik naskah dan aksara. Tulis teks biasa tanpa markdown.`;
 async function tanya(b){
@@ -109,4 +109,4 @@ http.createServer(async(req,res)=>{
     if(!f.startsWith(__dirname)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){res.writeHead(404).end('Tidak ditemukan');return}
     res.writeHead(200,{'content-type':TIPE[path.extname(f).toLowerCase()]||'application/octet-stream'});fs.createReadStream(f).pipe(res);
   }catch(e){res.writeHead(500,{'content-type':'application/json'}).end(JSON.stringify({error:String(e.message||e)}))}
-}).listen(PORT,()=>console.log(`Sonoaksa berjalan di http://localhost:${PORT}  (${MOCK?'MODE MOCK, bukan AI':KEY?'AI aktif, model '+MODEL:'KUNCI API BELUM DIATUR'})`));
+}).listen(PORT,()=>console.log(`SonoAksa berjalan di http://localhost:${PORT}  (${MOCK?'MODE MOCK, bukan AI':KEY?'AI aktif, model '+MODEL:'KUNCI API BELUM DIATUR'})`));
