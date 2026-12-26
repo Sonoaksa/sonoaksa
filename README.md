@@ -1,4 +1,4 @@
-# Sonoaksa (prototipe)
+# SonoAksa (prototipe)
 Cara menjalankan: ekstrak ZIP, buka index.html (perlu internet untuk memuat font Google, termasuk Noto Sans Javanese).
 Akun demo: admin / admin123 (back office dan ruang filolog), filolog / filolog123 (ruang filolog).
 
