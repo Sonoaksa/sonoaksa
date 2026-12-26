@@ -366,3 +366,6 @@ function rute(){tutup();slStop();const [h,id]=location.hash.slice(1).split('/');
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('aktif',a.getAttribute('href')==='#'+(h||'beranda')&&a.id!=='navmasuk'));
  ({beranda,profil,katalog,info,kunjungan,masuk:masukin,belajar,kantor,filologi,baca,kerja,koreksi}[h]||beranda)(id)}
 onhashchange=()=>{rute();scrollTo(0,0)};chrome();rute();
+/* di ponsel: geser menu atas agar halaman yang sedang dibuka terlihat */
+function posisiMenu(){const n=$('#nav'),a=n.querySelector('a.aktif');if(innerWidth>600)return;const i=a?[...n.children].indexOf(a):0;n.scrollLeft=n.children[i-i%3].offsetLeft-n.children[0].offsetLeft}
+addEventListener('hashchange',posisiMenu);posisiMenu();
